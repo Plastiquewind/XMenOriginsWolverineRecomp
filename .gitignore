@@ -9,6 +9,8 @@ config/*.functions.json
 # This machine and the release key.
 local.json
 keys/
+# The port's own tickets (backlog.md), kept local.
+/backlog/
 # Tool caches.
 __pycache__/
 *.py[cod]
