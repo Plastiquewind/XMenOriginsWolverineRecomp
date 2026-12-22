@@ -1,0 +1,30 @@
+{
+  "comment": [
+    "What the shared build tools (ext/android-port-build, tools/port.py) need to know about this port.",
+    "library / apk: lib<library>.so in build/android/, <apk> in build/apk/. The app loads lib<library>.so (GameActivity).",
+    "edition: the tag the lifter's call-protocol summary and x87 plan carry.",
+    "wraps: lifted bodies the game layer wraps ({\"sub_XXXXXXXX\": \"what and why\"}); same_unit_wraps: those whose callers may share a unit.",
+    "optnone_lines / optnone_default: bodies longer than this many lines compile without optimisation.",
+    "x87_slot_modules: lifted modules whose x87 stack goes into C locals (leave empty until proven)."
+  ],
+  "library": "wolverine",
+  "apk": "wolverine.apk",
+  "edition": "uncaged",
+  "optnone_lines": {},
+  "optnone_default": 12000,
+  "x87_slot_modules": [],
+  "wraps": {
+    "sub_7813441A": "msvcr80 start-up: chain CRT hooks to msvcrt.dll as if it were not loaded (msvcr80_crt.c)",
+    "sub_008CAA70": "render ring AllocationContext constructor: acquire after (render_ring_native.c)",
+    "sub_008CAAE0": "render ring AllocationContext::Commit: release before (render_ring_native.c)",
+    "sub_008CFDD0": "second copy of render ring Commit: release before (render_ring_native.c)",
+    "sub_008CAB30": "render ring BeginRead: acquire after (render_ring_native.c)",
+    "sub_008CAB80": "render ring FinishRead: release before (render_ring_native.c)",
+    "sub_00663120": "prompt platform check: always gamepad (pad_prompts.c)",
+    "sub_0131E3F0": "D3D9 RHI GetSupportedResolution: keep sizes that fit the screen (resolutions.c)",
+    "sub_008C2B30": "appGetLanguageExt: the launcher's game language (language.c)"
+  },
+  "same_unit_wraps": [
+    "sub_7813441A"
+  ]
+}

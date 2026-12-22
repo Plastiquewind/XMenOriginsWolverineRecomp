@@ -1,0 +1,210 @@
+{
+  "modules": [
+    {
+      "name": "game",
+      "file": "Wolverine.exe",
+      "path": "Binaries/Wolverine.exe",
+      "source": "unpacked",
+      "input": "game_pc/Desktop-resolved.exe",
+      "sha256": "5fb15edba85ecb7e1410186e44cdc4055ece12164767448bf251269a192df480",
+      "base": "0x00400000",
+      "exe": true,
+      "data_sections": [
+        ".securom"
+      ],
+      "runtime_input": "game_pc/Desktop-resolved-runtime.exe",
+      "runtime_sha256": "769275bfc30aa4b05d64900b90b801eff4a55948413ed15d84a8e712fc1a8013",
+      "jump_tables": [
+        {
+          "address": "0x11c0278",
+          "first_index": 0,
+          "count": 768,
+          "sha256": "1a36b2dcb9f99b72bfc3968b0c01eb4a015aed34c339eec646b97a1010364dbd"
+        }
+      ]
+    },
+    {
+      "name": "binkw32",
+      "file": "binkw32.dll",
+      "path": "Binaries/binkw32.dll",
+      "source": "game_binaries",
+      "input": "game_pc/sources/binkw32.dll",
+      "sha256": "985ce63de01c5fa6ba96378a47f125317ab20ba8fd302dce6072e3ff5c46a153",
+      "base": "0x18000000"
+    },
+    {
+      "name": "nxcooking",
+      "file": "NxCooking.dll",
+      "path": "Binaries/NxCooking.dll",
+      "source": "game_binaries",
+      "input": "game_pc/sources/NxCooking.dll",
+      "sha256": "58c5b2651bb32d9e82c67d8fde6a97e8717edd2b48ced6232ac471b90ec467de",
+      "base": "0x10000000"
+    },
+    {
+      "name": "ogg",
+      "file": "ogg.dll",
+      "path": "Binaries/ogg.dll",
+      "source": "game_binaries, rebased",
+      "input": "game_pc/sources/ogg.dll",
+      "sha256": "9d7cde353868e768e2630d6c01a51864283c406bafec6668a775dcac5743a586",
+      "base": "0x10100000"
+    },
+    {
+      "name": "physxextensions",
+      "file": "PhysXExtensions.dll",
+      "path": "Binaries/PhysXExtensions.dll",
+      "source": "game_binaries, rebased",
+      "input": "game_pc/sources/PhysXExtensions.dll",
+      "sha256": "0326e5ffc34f3b8d69a09c9adfa77c4e764efc2bb2b2740f8694210d1f84a2a6",
+      "base": "0x10200000"
+    },
+    {
+      "name": "vorbis",
+      "file": "vorbis.dll",
+      "path": "Binaries/vorbis.dll",
+      "source": "game_binaries, rebased",
+      "input": "game_pc/sources/vorbis.dll",
+      "sha256": "9946930fd3f2b080cd2fc11f03af02cafc4c1746abac78cd8bde8f187093fc67",
+      "base": "0x10300000"
+    },
+    {
+      "name": "vorbisfile",
+      "file": "vorbisfile.dll",
+      "path": "Binaries/vorbisfile.dll",
+      "source": "game_binaries, rebased",
+      "input": "game_pc/sources/vorbisfile.dll",
+      "sha256": "2d0c4a54b5e269375ad8797cff557536d1f778481ab2ffcc3d398d3cf01568b1",
+      "base": "0x10400000"
+    },
+    {
+      "name": "msvcr80",
+      "file": "msvcr80.dll",
+      "path": "C:/Windows/WinSxS/x86_microsoft.vc80.crt_1fc8b3b9a1e18e3b_8.0.50727.9680_none_d090cb7c44278b28/msvcr80.dll",
+      "source": "VC80 CRT",
+      "input": "game_pc/sources/msvcr80.dll",
+      "sha256": "a74e18c475e7853d6158ae668dcc3f6c30c7b9eb7bb2360a8b58d945c1e81fbb",
+      "base": "0x78130000"
+    },
+    {
+      "name": "msvcp80",
+      "file": "msvcp80.dll",
+      "path": "C:/Windows/WinSxS/x86_microsoft.vc80.crt_1fc8b3b9a1e18e3b_8.0.50727.9680_none_d090cb7c44278b28/msvcp80.dll",
+      "source": "VC80 CRT",
+      "input": "game_pc/sources/msvcp80.dll",
+      "sha256": "ba5b61eb652f28cda1a80e2ee6839bd0bb043a098d0748f4817fb006b6887949",
+      "base": "0x7c420000"
+    },
+    {
+      "name": "xapofx1_1",
+      "file": "XAPOFX1_1.dll",
+      "path": "C:/Windows/SysWOW64/XAPOFX1_1.dll",
+      "source": "SysWOW64, rebased",
+      "input": "game_pc/sources/XAPOFX1_1.dll",
+      "sha256": "5ab63c0f040fdf65e681eba4daa55ed83e89ea10c426dc2fc763da0fc94f3ace",
+      "base": "0x12600000",
+      "merged_rdata": true
+    },
+    {
+      "name": "physxloader",
+      "file": "PhysXLoader.dll",
+      "path": "Binaries/PhysXLoader.dll",
+      "source": "PhysX 2.8.1 system software redist, rebased",
+      "input": "game_pc/sources/PhysXLoader.dll",
+      "sha256": "742e72bcd1df84532d2824159331791d4a4b14827a8e16816647e9dba736c273",
+      "base": "0x11300000",
+      "jump_tables": [
+        {
+          "address": "0x11307650",
+          "first_index": -7,
+          "count": 8,
+          "sha256": "38e1b68575b93a9a2decb5ad8541f6d9d6dcc493bc32e748e6a86be9b79a5c02"
+        },
+        {
+          "address": "0x113091d0",
+          "first_index": -7,
+          "count": 8,
+          "sha256": "724ae5b07a650efd1e90e17aa62f3e31de39bcda445e78ae61489af0af5be27d"
+        }
+      ]
+    },
+    {
+      "name": "physxcore",
+      "file": "PhysXCore.dll",
+      "path": "Binaries/PhysXCore.dll",
+      "source": "PhysX 2.8.1 system software redist, rebased",
+      "input": "game_pc/sources/PhysXCore.dll",
+      "sha256": "d5412a1f9771eb3723b3b2f2a48127aac735c91de6c0ab0785ae8a8031ec0e1c",
+      "base": "0x11400000",
+      "jump_tables": [
+        {
+          "address": "0x116e7040",
+          "first_index": -7,
+          "count": 8,
+          "sha256": "bb5b35d747e9e0cfacb2acf8ebfa9a98883dd2cb93f02e12bfc8f7fdc56b48e1"
+        },
+        {
+          "address": "0x116e74f0",
+          "first_index": -7,
+          "count": 8,
+          "sha256": "b4bc27639fe1e66c53dac7aaad0835dded9bb1a13d7dbe98ef7386505a25af3a"
+        }
+      ]
+    },
+    {
+      "name": "physxcooking",
+      "file": "PhysXCooking.dll",
+      "path": "Binaries/PhysXCooking.dll",
+      "source": "PhysX 2.8.1 system software redist, rebased",
+      "input": "game_pc/sources/PhysXCooking.dll",
+      "sha256": "609a467c7674edb91f4a10a2ba763f256cf901ebaf02561d901e5f76629102c3",
+      "base": "0x11b00000",
+      "jump_tables": [
+        {
+          "address": "0x11b34f80",
+          "first_index": -7,
+          "count": 8,
+          "sha256": "30c25c45d9041b96baa655c6344c8497e41ba9899a85d57f91ab6f9d4373103c"
+        },
+        {
+          "address": "0x11b352f0",
+          "first_index": -7,
+          "count": 8,
+          "sha256": "533f5af8adfeae50de3e48712bc2dbc43e6a5232d9b484116ff88754c9522783"
+        }
+      ]
+    },
+    {
+      "name": "physxcudart",
+      "file": "physxcudart_20.dll",
+      "path": "Binaries/physxcudart_20.dll",
+      "source": "PhysX 2.8.1 system software redist, rebased",
+      "input": "game_pc/sources/physxcudart_20.dll",
+      "sha256": "e7b1965ab2ba441c2f4040f6203c10e7d9f02bfbb794a25d2a022d95b6f01c70",
+      "base": "0x11900000",
+      "jump_tables": [
+        {
+          "address": "0x11916668",
+          "first_index": -7,
+          "count": 8,
+          "sha256": "9b641e15fc9f6e8dc656b8481c9c38a0e157e3ee1e186b32146848b08589996e"
+        },
+        {
+          "address": "0x11918118",
+          "first_index": -7,
+          "count": 8,
+          "sha256": "d677e0a20f81eea58dbdda961c76a5d6244e2e97a7f2c24f2f5f5ffa40449c92"
+        }
+      ]
+    },
+    {
+      "name": "physxdevice",
+      "file": "PhysXDevice.dll",
+      "path": "Binaries/PhysXDevice.dll",
+      "source": "PhysX 2.8.1 system software redist, rebased",
+      "input": "game_pc/sources/PhysXDevice.dll",
+      "sha256": "9420b5117c7a26fb69878b0842d42884520f74f2c590ad259ef23c71652a750b",
+      "base": "0x11a00000"
+    }
+  ]
+}
