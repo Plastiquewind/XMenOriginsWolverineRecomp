@@ -50,9 +50,10 @@ resolutions, up to 1920x1080 on that device, and greys out the others itself.
    [latest release](https://github.com/Plastiquewind/XMenOriginsWolverineRecomp/releases/latest), or your own build with
    `adb install -r --no-incremental build/apk/wolverine.apk`. An APK installs as an update only over one signed with
    the same key, and uninstalling the port deletes its saves.
-2. Copy the `WGame` folder of the PC installation to the device, for example to `/sdcard/XMenOriginsWolverine/game`, or
-   pack it into a ZIP. The folder you choose is the one that contains `WGame`. The `Binaries` folder with the Windows
-   program and its DLLs is not needed.
+2. Copy the `WGame`, `Engine` and `RavenShared` folders of the PC installation to the device, for example to
+   `/sdcard/XMenOriginsWolverine/game`, or pack them into one ZIP. The folder you choose is the one that contains these
+   three. The `Binaries` folder with the Windows program and its DLLs is not needed. A ZIP made without compression
+   (_Store_) can be played without unpacking; an archive split into parts has to be joined into one file first.
 3. In the launcher, choose **Folder…** or **ZIP archive…** on the **Game** page.
 4. Choose a renderer on the **Display & graphics** page:
    - **DXVK (Turnip)**: DXVK on the bundled Mesa Turnip driver, for Adreno 6xx/7xx. The default.
