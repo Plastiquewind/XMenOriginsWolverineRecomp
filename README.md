@@ -112,8 +112,12 @@ from an analysis of those images. With both in place:
 ```powershell
 python tools/lift_wolverine.py                          # generated/: the C for the executable and its DLLs
 python ext/android-port-build/tools/make_pe_tables.py   # after any lift
-python ext/android-port-build/tools/build_apk.py        # build/apk/wolverine.apk
+python ext/android-port-build/tools/build_android.py --shared --no-call-protocol
+python ext/android-port-build/tools/build_apk.py --library build/android/libwolverine.so   # build/apk/wolverine.apk
 ```
+
+Keep `--no-call-protocol`: the optimisation it turns off does not hold for this executable, and a build with it crashes
+at the start.
 
 A full build takes about 15 minutes. `game_pc/`, `analysis/` and `generated/` are derived from your copy of the game and
 are gitignored. The launcher's backdrop and the loading screen are composed at build time from the installed game
