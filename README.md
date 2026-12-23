@@ -83,6 +83,13 @@ in `Documents/Wolverine/WGame/SaveData`, the log in `wolverine.log`, and the rea
 
 Resolution, graphics and sound are set in the game's own menu.
 
+### Settings menu in the game
+
+Swipe the handle at the edge of the screen inwards, hold Select (Back) on a gamepad, or press Android's Back key: a
+settings menu opens over the game, which stands still meanwhile. The frame rate limit, FPS counter, on-screen
+controls and rumble change at once, and the on-screen pad's buttons can be moved and resized. Back, B or a tap
+beside the menu closes it. A keyboard's Escape key still goes to the game.
+
 ## Build
 
 Requirements:
