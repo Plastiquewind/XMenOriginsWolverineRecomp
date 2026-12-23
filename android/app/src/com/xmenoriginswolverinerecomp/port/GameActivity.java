@@ -182,6 +182,10 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
 
     /** The frame cap: the launcher's "fps_limit" (a number, or "display" for the screen's highest rate), never
      *  above the screen's highest rate; 60 without the launcher. The host limits frames to it with every renderer. */
+    private static String option(String key) {
+        return android.system.Os.getenv("PORT_OPTION_" + key.toUpperCase(java.util.Locale.ROOT));
+    }
+
     private int fpsLimit() { return fpsLimit(android.system.Os.getenv("PORT_OPTION_FPS_LIMIT")); }
 
     private int fpsLimit(String chosen) {
@@ -216,6 +220,13 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         File userdata = new File(getExternalFilesDir(null), "userdata");
         if (!userdata.isDirectory() && !userdata.mkdirs()) { refuse("Cannot create " + userdata); return; }
         String renderer = launch != null && launch.renderer() != null ? launch.renderer() : "gles";
+        try {
+            int written = WolverineConfig.graphics(userdata, GameActivity::option);
+            android.util.Log.i(PortConfig.LOG_TAG, "graphics " + option("graphics") + ": " + written + " settings file(s) changed");
+        } catch (java.io.IOException error) {
+            refuse("Could not prepare the game's settings: " + error.getMessage());
+            return;
+        }
         fpsLimit = fpsLimit();
         int error = nativeConfigure(fpsLimit, getIntent().getIntExtra("queryWaitUs", 0), getIntent().getIntExtra("precacheWaitUs", 50), false);
         if (error == 0) error = nativeStart(userdata.getAbsolutePath(), renderer, false, displayWidth, displayHeight, 0);

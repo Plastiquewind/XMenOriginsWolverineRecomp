@@ -200,6 +200,283 @@
       ]
     },
     {
+      "key": "graphics",
+      "page": "display",
+      "type": "choice",
+      "default": "game",
+      "title": {
+        "en": "Graphics quality"
+      },
+      "hint": {
+        "en": "Low, Medium and High set everything at once; Custom shows each setting. Game default brings back the values the game came with. Applies from the next start."
+      },
+      "choices": [
+        {
+          "value": "game",
+          "title": {
+            "en": "Game default"
+          }
+        },
+        {
+          "value": "low",
+          "title": {
+            "en": "Low (fastest)"
+          }
+        },
+        {
+          "value": "medium",
+          "title": {
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "high",
+          "title": {
+            "en": "High"
+          }
+        },
+        {
+          "value": "custom",
+          "title": {
+            "en": "Custom"
+          }
+        }
+      ]
+    },
+    {
+      "key": "gfx_shadows",
+      "page": "display",
+      "type": "choice",
+      "default": "medium",
+      "shownWhen": {
+        "graphics": "custom"
+      },
+      "title": {
+        "en": "Shadows"
+      },
+      "hint": {
+        "en": "Shadows of characters and moving objects."
+      },
+      "choices": [
+        {
+          "value": "off",
+          "title": {
+            "en": "Off"
+          }
+        },
+        {
+          "value": "low",
+          "title": {
+            "en": "Low"
+          }
+        },
+        {
+          "value": "medium",
+          "title": {
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "high",
+          "title": {
+            "en": "High"
+          }
+        }
+      ]
+    },
+    {
+      "key": "gfx_detail",
+      "page": "display",
+      "type": "choice",
+      "default": "1",
+      "shownWhen": {
+        "graphics": "custom"
+      },
+      "title": {
+        "en": "Detail level"
+      },
+      "hint": {
+        "en": "How many small objects and effects a scene has."
+      },
+      "choices": [
+        {
+          "value": "0",
+          "title": {
+            "en": "Low"
+          }
+        },
+        {
+          "value": "1",
+          "title": {
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "2",
+          "title": {
+            "en": "High"
+          }
+        }
+      ]
+    },
+    {
+      "key": "gfx_anisotropy",
+      "page": "display",
+      "type": "choice",
+      "default": "4",
+      "shownWhen": {
+        "graphics": "custom"
+      },
+      "title": {
+        "en": "Texture filtering"
+      },
+      "hint": {
+        "en": "Higher keeps floors and walls sharp at an angle."
+      },
+      "choices": [
+        {
+          "value": "2",
+          "title": {
+            "en": "2x"
+          }
+        },
+        {
+          "value": "4",
+          "title": {
+            "en": "4x"
+          }
+        },
+        {
+          "value": "8",
+          "title": {
+            "en": "8x"
+          }
+        },
+        {
+          "value": "16",
+          "title": {
+            "en": "16x"
+          }
+        }
+      ]
+    },
+    {
+      "key": "gfx_textures",
+      "page": "display",
+      "type": "choice",
+      "default": "game",
+      "shownWhen": {
+        "graphics": "custom"
+      },
+      "title": {
+        "en": "Texture quality"
+      },
+      "hint": {
+        "en": "Smaller textures for the world and characters: less memory, blurrier surfaces. Menus stay sharp."
+      },
+      "choices": [
+        {
+          "value": "game",
+          "title": {
+            "en": "Game default"
+          }
+        },
+        {
+          "value": "medium",
+          "title": {
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "low",
+          "title": {
+            "en": "Low"
+          }
+        }
+      ]
+    },
+    {
+      "key": "gfx_ambient_occlusion",
+      "page": "display",
+      "type": "bool",
+      "default": "0",
+      "shownWhen": {
+        "graphics": "custom"
+      },
+      "title": {
+        "en": "Ambient occlusion"
+      },
+      "hint": {
+        "en": "Soft shading in corners and between objects."
+      }
+    },
+    {
+      "key": "gfx_bloom",
+      "page": "display",
+      "type": "bool",
+      "default": "1",
+      "shownWhen": {
+        "graphics": "custom"
+      },
+      "title": {
+        "en": "Bloom"
+      },
+      "hint": {
+        "en": "A glow around bright lights."
+      }
+    },
+    {
+      "key": "gfx_depth_of_field",
+      "page": "display",
+      "type": "bool",
+      "default": "1",
+      "shownWhen": {
+        "graphics": "custom"
+      },
+      "title": {
+        "en": "Depth of field"
+      }
+    },
+    {
+      "key": "gfx_motion_blur",
+      "page": "display",
+      "type": "bool",
+      "default": "0",
+      "shownWhen": {
+        "graphics": "custom"
+      },
+      "title": {
+        "en": "Motion blur"
+      }
+    },
+    {
+      "key": "gfx_lens_flares",
+      "page": "display",
+      "type": "bool",
+      "default": "1",
+      "shownWhen": {
+        "graphics": "custom"
+      },
+      "title": {
+        "en": "Lens flares"
+      }
+    },
+    {
+      "key": "gfx_distortion",
+      "page": "display",
+      "type": "bool",
+      "default": "1",
+      "shownWhen": {
+        "graphics": "custom"
+      },
+      "title": {
+        "en": "Distortion"
+      },
+      "hint": {
+        "en": "Heat haze, and the view through glass and smoke."
+      }
+    },
+    {
       "key": "fps_limit",
       "page": "display",
       "type": "choice",
@@ -373,6 +650,9 @@
     }
   ],
   "hints": {
-    "gameFiles": "Select the PC game's installation folder: the one containing the WGame data folder. The executable and DLLs are not needed."
+    "gameFiles": "Select the PC game's installation folder: the one containing the WGame data folder. The executable and DLLs are not needed.",
+    "options": {
+      "en": "Resolution, brightness and Low Detail Mode are in the game's own menu."
+    }
   }
 }

@@ -81,7 +81,10 @@ in `Documents/Wolverine/WGame/SaveData`, the log in `wolverine.log`, and the rea
 - **Remove files the game does not use…** (Storage, on the Game page): deletes the Windows program, its DLLs and the
   `Docs` folder from the game folder on the device, after showing their count and size.
 
-Resolution, graphics and sound are set in the game's own menu.
+- **Graphics quality** (Display & graphics): Low, Medium, High, or Custom, which shows each setting on its own. Game
+  default brings back the values the game came with. Applies from the next start.
+
+Resolution, brightness, Low Detail Mode and sound are set in the game's own menu; the launcher does not touch them.
 
 ### Settings menu in the game
 
