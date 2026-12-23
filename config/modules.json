@@ -6,7 +6,7 @@
       "path": "Binaries/Wolverine.exe",
       "source": "unpacked",
       "input": "game_pc/Desktop-resolved.exe",
-      "sha256": "5fb15edba85ecb7e1410186e44cdc4055ece12164767448bf251269a192df480",
+      "sha256": "affc62b9db5f1721055232d8320a46a2b0e056e984519705a0203d831896576e",
       "base": "0x00400000",
       "exe": true,
       "data_sections": [
