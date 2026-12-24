@@ -40,13 +40,15 @@ needs a stronger one, say so and let the user switch.
 ```powershell
 python tools/check_toolchain.py
 python ext/android-port-build/tools/make_pe_tables.py   # after any lift
-python ext/android-port-build/tools/build_android.py --shared --no-call-protocol   # build/android/libwolverine.so
+python tools/protocol_plans.py                          # after any lift, about 25 minutes and 6 GB of memory
+python ext/android-port-build/tools/build_android.py --shared   # build/android/libwolverine.so
 python ext/android-port-build/tools/build_apk.py --library build/android/libwolverine.so   # build/apk/wolverine.apk
 ```
 
-Never build this game without `--no-call-protocol`, which plain `build_apk.py` does: the masked call protocol assumes
-that jumps through a table follow the calling convention, and in this executable many do not. Such a build crashes at
-the start.
+The plans of the optimised build (masked call protocol, x87 locals) come from `tools/protocol_plans.py`, never from the
+shared `call_protocol.py` and `x87_locals.py` directly: those read the run-time image, not the one the C was lifted from,
+and do not know that this executable's functions are split into pieces that share callee-saved registers. A build with
+their plans crashes at the start. When a crash looks like a lost register, build with `--no-call-protocol` to compare.
 
 A full build of a large game takes about 15 minutes; run long builds in the background. The analysis inputs and
 `generated/` come from the user's own game files; they never go into git.

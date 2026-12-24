@@ -123,12 +123,14 @@ from an analysis of those images. With both in place:
 ```powershell
 python tools/lift_wolverine.py                          # generated/: the C for the executable and its DLLs
 python ext/android-port-build/tools/make_pe_tables.py   # after any lift
-python ext/android-port-build/tools/build_android.py --shared --no-call-protocol
+python tools/protocol_plans.py                          # after any lift, about 25 minutes and 6 GB of memory
+python ext/android-port-build/tools/build_android.py --shared
 python ext/android-port-build/tools/build_apk.py --library build/android/libwolverine.so   # build/apk/wolverine.apk
 ```
 
-Keep `--no-call-protocol`: the optimisation it turns off does not hold for this executable, and a build with it crashes
-at the start.
+`protocol_plans.py` writes the plans of the optimised build. Use it instead of the shared analysis tools: they read a
+different image of this executable than the C was lifted from, and a build with their plans crashes at the start.
+`build_android.py --no-call-protocol` builds without the plans, which is slower to run but useful to compare against.
 
 A full build takes about 15 minutes. `game_pc/`, `analysis/` and `generated/` are derived from your copy of the game and
 are gitignored. The launcher's backdrop and the loading screen are composed at build time from the installed game

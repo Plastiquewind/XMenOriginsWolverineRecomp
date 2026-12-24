@@ -12,6 +12,9 @@
       "data_sections": [
         ".securom"
       ],
+      "slot_sections": [
+        ".securom"
+      ],
       "runtime_input": "game_pc/Desktop-resolved-runtime.exe",
       "runtime_sha256": "769275bfc30aa4b05d64900b90b801eff4a55948413ed15d84a8e712fc1a8013",
       "jump_tables": [

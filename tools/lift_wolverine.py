@@ -202,6 +202,42 @@ def install_runtime_image(spec):
     return hashlib.sha256(raw).hexdigest()
 
 
+def fold_slot_jumps(raw, spec):
+    """Turn `jmp dword ptr [slot]` into `jmp target` where the slot's value is a function start of the catalog.
+
+    The executable splits functions into pieces that reach each other through slots in the sections named by
+    spec["slot_sections"]. Nothing writes those slots at run time, so each jump has one destination. A direct
+    jump tells the whole-program passes which registers cross it (the pieces share ebx, esi, edi and ebp) and saves
+    the lookup. Both forms take six bytes with a trailing nop. Returns the image and the slots folded, one per jump."""
+    names = {name.encode() for name in spec.get("slot_sections", ())}
+    if not names:
+        return raw, []
+    catalog = ROOT / "config" / f'{spec["name"]}.functions.json'
+    starts = {row["address"] for row in json.loads(catalog.read_text())["functions"]}
+    pe = pefile.PE(data=raw, fast_load=True)
+    base = pe.OPTIONAL_HEADER.ImageBase
+    spans = [(base + s.VirtualAddress, base + s.VirtualAddress + s.Misc_VirtualSize)
+             for s in pe.sections if s.Name.rstrip(b"\0") in names]
+    image, folded = bytearray(raw), []
+    for section in pe.sections:
+        if not section.Characteristics & 0x20000000:
+            continue
+        lo = section.PointerToRawData
+        hi = lo + min(section.SizeOfRawData, section.Misc_VirtualSize)
+        at = raw.find(b"\xff\x25", lo, hi)
+        while at >= 0 and at + 6 <= hi:
+            slot = struct.unpack_from("<I", raw, at + 2)[0]
+            if any(a <= slot <= b - 4 for a, b in spans):
+                target = struct.unpack("<I", pe.get_data(slot - base, 4))[0]
+                if target in starts:
+                    address = base + section.VirtualAddress + at - lo
+                    image[at:at + 6] = b"\xe9" + struct.pack("<I", (target - address - 5) & 0xFFFFFFFF) + b"\x90"
+                    folded.append(slot)
+            at = raw.find(b"\xff\x25", at + 2, hi)
+    pe.close()
+    return bytes(image), folded
+
+
 def merged_data_roots(pe, extents, starts):
     """Code pointers stored in data that the linker merged into an executable section.
 
@@ -277,6 +313,9 @@ def prepare(spec):
                     raise ValueError(f"Declared jump table SHA-256 mismatch: {row['address']}")
         finally:
             rebased.close()
+    raw, folded = fold_slot_jumps(raw, spec)
+    if folded:
+        print(f'{spec["name"]}: {len(folded)} jumps through constant slots made direct', flush=True)
     target = ROOT / "generated/input" / spec["file"]
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(raw)
