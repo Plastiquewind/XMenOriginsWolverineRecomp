@@ -48,27 +48,44 @@ def save(picture, target, quality):
 
 
 def splash(target):
-    """The loading screen, from Play until the game's first frame."""
-    save(scene(), target, 88)
+    """The loading screen, from Play until the game's first frame: the launcher's sideways background, not darkened."""
+    save(sideways(), target, 88)
 
 
-def widened(picture, width, feather=48):
-    """The picture in the middle of a wider one: each side is filled with its edge, stretched and blurred, and blended
-    in over `feather` pixels."""
-    from PIL import Image, ImageFilter
+def covered(part, top, bottom, trees, soft=0.09):
+    """The rows from top to bottom (parts of the height) replaced by as many mirrored rows from `trees` on, blended
+    in softly."""
+    from PIL import Image, ImageOps
+    w, h = part.size
+    top, bottom, trees, soft = (round(value * h) for value in (top, bottom, trees, soft))
+    rows = ImageOps.flip(part.crop((0, trees, w, trees + bottom - top)))
+    mask = Image.new("L", rows.size, 255)
+    for y in range(soft):
+        mask.paste(round(255 * y / soft), (0, y, w, y + 1))
+        mask.paste(round(255 * y / soft), (0, rows.height - 1 - y, w, rows.height - y))
+    part.paste(rows, (0, top), mask)
+    return part
+
+
+def widened(picture, width, edge=10):
+    """The picture in the middle of a wider one: each side goes on as the forest mirrored at that edge, a little
+    blurred, with trees in place of the claws. `edge` leaves out the light line around the game's picture."""
+    from PIL import Image, ImageFilter, ImageOps
     w, h = picture.size
-    side = (width - w) // 2
+    side = (width - w) // 2 + edge
+    left = covered(picture.crop((edge, 0, edge + side, h)), 0.36, 0.68, 0.68)
+    right = covered(picture.crop((w - edge - side, 0, w - edge, h)), 0.25, 0.56, 0.02)
     wide = Image.new("RGB", (width, h))
-    for x, at in ((0, 0), (w - 4, width - side - feather)):
-        strip = picture.crop((x, 0, x + 4, h)).resize((side + feather, h), Image.BILINEAR)
-        wide.paste(strip.filter(ImageFilter.GaussianBlur(h * 0.03)), (at, 0))
-    mask = Image.new("L", (w, h), 255)
-    for x in range(feather):
-        level = round(255 * x / feather)
-        mask.paste(level, (x, 0, x + 1, h))
-        mask.paste(level, (w - 1 - x, 0, w - x, h))
-    wide.paste(picture, (side, 0), mask)
+    for part, at in ((left, 0), (right, width - side)):
+        wide.paste(ImageOps.mirror(part).filter(ImageFilter.GaussianBlur(5)), (at, 0))
+    wide.paste(picture.crop((edge, 0, w - edge, h)), (side, 0))
     return wide
+
+
+def sideways():
+    """The scene for a screen held sideways. GameActivity and the launcher fill the screen with the picture's middle, so
+    it is wider (24:9) than any phone: only the sides are cut, never Wolverine's head."""
+    return widened(scene(), 2880)
 
 
 def dark(picture):
@@ -78,9 +95,8 @@ def dark(picture):
 
 
 def backdrop(target):
-    """The launcher's background on a screen held sideways. The launcher fills the window with the picture's middle, so
-    it is wider (24:9) than any phone: only the sides are cut, never Wolverine's head."""
-    save(dark(widened(scene(), 2880)), target, 85)
+    """The launcher's background on a screen held sideways."""
+    save(dark(sideways()), target, 85)
 
 
 def backdrop_upright(target):

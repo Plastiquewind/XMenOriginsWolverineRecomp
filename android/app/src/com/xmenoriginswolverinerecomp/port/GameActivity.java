@@ -173,20 +173,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         int splashImage = getResources().getIdentifier("game_splash", "drawable", getPackageName());
         if (splashImage != 0) {
             splash = new android.widget.ImageView(this);
-            /* Fills the screen from the picture's top edge: a phone wider than 16:9 loses the ground at the bottom, not
-               the top of Wolverine's head. A narrower screen loses both sides alike. */
-            splash.setScaleType(android.widget.ImageView.ScaleType.MATRIX);
-            splash.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-                android.widget.ImageView image = (android.widget.ImageView) view;
-                android.graphics.drawable.Drawable picture = image.getDrawable();
-                float width = right - left, height = bottom - top;
-                if (picture == null || width <= 0 || height <= 0) return;
-                float scale = Math.max(width / picture.getIntrinsicWidth(), height / picture.getIntrinsicHeight());
-                android.graphics.Matrix matrix = new android.graphics.Matrix();
-                matrix.setScale(scale, scale);
-                matrix.postTranslate((width - picture.getIntrinsicWidth() * scale) / 2, 0);
-                image.setImageMatrix(matrix);
-            });
+            splash.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
             splash.setImageResource(splashImage);
             splash.setBackgroundColor(0xFF000000);
             root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
