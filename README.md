@@ -48,6 +48,9 @@ Tested on a Retroid Pocket 5 (Snapdragon 865, Adreno 650, active cooling) with D
 gameplay, saves, a physical controller with rumble, and the on-screen pad work. The game offers only 16:9
 resolutions, up to 1920x1080 on that device, and greys out the others itself.
 
+The experimental PanVK renderer was tested on one Mali device, a Samsung Galaxy S21 (Exynos 2100, Mali-G78): the title
+and the start of the first level, at 800x480.
+
 ## Install and supply the game
 
 1. Install the APK (Android 11 or later, arm64-v8a) from the
