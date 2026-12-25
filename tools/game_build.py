@@ -9,4 +9,5 @@ import launcher_art
 
 def resources(res):
     launcher_art.backdrop(res / "drawable-nodpi/launcher_backdrop.jpg")
+    launcher_art.backdrop_upright(res / "drawable-port-nodpi/launcher_backdrop.jpg")
     launcher_art.splash(res / "drawable-nodpi/game_splash.jpg")
