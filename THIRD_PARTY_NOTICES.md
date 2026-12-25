@@ -30,7 +30,7 @@ an unmodified upstream release.
 ## Shipped native libraries
 
 The APK bundles these libraries, built from the pinned upstream sources named below by the tools in
-`ext/android-port-native-libs`. The licences are packaged in `assets/native-licenses/` and listed on the launcher's
+`ext/android-port-native-libs`, except the PanVK driver, which is downloaded finished. The licences are packaged in `assets/native-licenses/` and listed on the launcher's
 third-party components page.
 
 | Component | Revision/version | License | Notice shipped in the APK |
@@ -38,6 +38,7 @@ third-party components page.
 | DXVK Native, with the port's Android WSI and x86 COM bridge | 2.4.1, `0cf05780abd7250c2cd713b7749cf32180157cf5` | zlib/libpng | `DXVK.txt` |
 | MinGW-w64 and native DirectX headers bundled with DXVK | Revision in the DXVK tree | LGPL and MinGW-w64 terms | `MinGW-w64 headers (DXVK).txt` |
 | Mesa Turnip Vulkan driver (freedreno), built from source | Mesa 27.0.0-devel, `c5ef4bdfabf2e1a76d5e41ab8e5d75ddbc121275`, with local patches | MIT for Mesa's core; other licenses for some files, see Mesa's `docs/license.rst` | `Mesa Turnip.txt` |
+| Mesa PanVK Vulkan driver for Arm Mali GPUs, built and patched by faux123 | PanVK faux123 universal 2.0.0 (Mesa 26.3.0-devel, `5a07217f`, with the patches of zenithblue-oss/panvk-kbase-android) | MIT | `Mesa PanVK.txt` |
 | libadrenotools | `8fae8ce254dfc1344527e05301e43f37dea2df80` | BSD-2-Clause | `adrenotools.txt` |
 | linkernsbypass (bundled with libadrenotools) | `aa3975893d83ef1bc84c321ec60c65fbf1287887` | BSD-2-Clause | `linkernsbypass.txt` |
 | vkd3d-shader, linked statically into `libwolverine.so` | 2.1, <https://gitlab.winehq.org/wine/vkd3d> | LGPL-2.1-or-later | `vkd3d-shader (LGPL-2.1).txt`, `vkd3d-shader authors.txt` |
@@ -54,6 +55,11 @@ patches in `ext/android-port-native-libs/patches/mesa`. A Turnip driver the play
 player's own file and is not distributed with the port. `ext/android-port-native-libs/reference/vkd3d` holds the
 complete source vkd3d-shader is built from; `hlsl_codegen.c` and `hlsl.c` carry dated modifications marked "UT3 port",
 and `tools/build_vkd3d.py` there rebuilds the library, so a changed one can be linked in its place.
+
+The PanVK driver is not built here: `ext/android-port-native-libs/tools/fetch_panvk.py` downloads the finished driver from
+[its author's release](https://github.com/faux123/panvk-faux123-driver-ace/releases/tag/v2.0.0), checks it against the hash
+in `dependencies-panvk.json` and packages it unchanged as `libport_panvk.so`. The author's own patches are not public as
+source.
 
 ## The game and its middleware
 

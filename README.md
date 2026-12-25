@@ -3,7 +3,7 @@
 Native Android ARM64 port of **X-Men Origins: Wolverine** (PC, Uncaged Edition), built by statically recompiling the
 original x86 `Wolverine.exe` and the DLLs it loads to C, compiling that C for AArch64 with the Android NDK, and
 supplying an Android Win32 / Direct3D 9 compatibility host. Direct3D 9 runs on Vulkan through DXVK, on the device's
-driver or a bundled Mesa Turnip, or on OpenGL ES 3.2 through the host's own renderer. No x86 emulator runs on the
+driver or a bundled Mesa Turnip (PanVK on Mali GPUs, experimental), or on OpenGL ES 3.2 through the host's own renderer. No x86 emulator runs on the
 phone.
 
 > **The original port.** This repository is the original X-Men Origins: Wolverine Android port, and its official
@@ -33,11 +33,15 @@ The port runs on a device and is under development. Its priorities are:
 Everything else is secondary: other drivers on Adreno (the system Vulkan driver, the OpenGL ES renderer), touch-only
 play, and phones without active cooling. These may work, but get less attention and testing.
 
-**Only Adreno GPUs are supported.** Devices with any other GPU (ARM Mali or Immortalis, Samsung Xclipse, Imagination
-PowerVR and others; this includes most Exynos, MediaTek and Google Tensor devices) may run the port, but problems on
-them are not investigated or fixed, and bug reports from them are closed. The launcher says so once, before the first
-start. Pull requests that fix something on another GPU are considered, but the maintainer has no way to check that
-they work: such a pull request must not change anything on Adreno, must include evidence from the contributor's own
+**Adreno GPUs are supported; Mali GPUs are an experiment.** On ARM Mali and Immortalis GPUs the launcher offers DXVK on
+Mesa's PanVK driver as an experimental renderer, next to OpenGL ES. It may be slow, show glitches or not start at all on
+a given device. Bug reports from Mali devices are welcome and stay open, but they get less attention and may not be fixed.
+
+Devices with any other GPU (Samsung Xclipse, Imagination PowerVR and others) may run the port, but problems on them are
+not investigated or fixed, and bug reports from them are closed. The launcher says so once, before the first start.
+
+Pull requests that fix something on a GPU other than Adreno are considered, but the maintainer can check few such
+devices, if any: such a pull request must not change anything on Adreno, must include evidence from the contributor's own
 device (device, GPU, driver version, before and after), and may break again in a later release without notice.
 
 Tested on a Retroid Pocket 5 (Snapdragon 865, Adreno 650, active cooling) with DXVK on Turnip. The menus, movies,
@@ -58,7 +62,8 @@ resolutions, up to 1920x1080 on that device, and greys out the others itself.
 4. Choose a renderer on the **Display & graphics** page:
    - **DXVK (Turnip)**: DXVK on the bundled Mesa Turnip driver, for Adreno 6xx/7xx. The default.
    - **DXVK (Vulkan)**: DXVK on the device's own Vulkan driver, which needs Vulkan 1.3 and DXT (BC) textures.
-   - **OpenGL ES**: the host's Direct3D 9 on OpenGL ES 3.2, for devices where neither DXVK choice runs.
+   - **DXVK (PanVK) · experimental**: DXVK on the bundled Mesa PanVK driver, offered on Mali GPUs only.
+   - **OpenGL ES**: the host's Direct3D 9 on OpenGL ES 3.2, for devices where no DXVK choice runs. The default on Mali.
 5. Press **Play**.
 
 The game's settings, saves and logs are in `Android/data/com.xmenoriginswolverinerecomp.port/files/userdata`: the saves
@@ -109,11 +114,13 @@ Clone with `git clone --recursive`. The tools find the game, the SDK and the JDK
 
 ```powershell
 python -m pip install -r requirements.txt
+python ext/android-port-native-libs/tools/fetch_panvk.py   # the PanVK driver for Mali GPUs
 python tools/check_toolchain.py
 ```
 
 `check_toolchain.py` builds an APK whose launcher opens but which has no game in it. It proves the setup before the
-long part, and needs no game files. The first run downloads a few hundred MB and builds the native libraries.
+long part, and needs no game files. The first run downloads a few hundred MB and builds the native libraries from
+upstream sources, except the experimental PanVK driver, which `fetch_panvk.py` downloads finished.
 
 The lift reads its images from `game_pc/` and refuses any whose hash differs from `config/modules.json`. The game's
 executable has to be unpacked first; this repository has no tool for that. It also needs
@@ -157,7 +164,7 @@ permissions: Read and write**. The version comes from the `v*` tag on the checke
 | `tools` | This game's analysis, lift and build tools |
 | `ext/android-win32-d3d9-host` | The Win32 / Direct3D 9 host and the Direct3D 9 on OpenGL ES renderer |
 | `ext/x86-recomp-lifter` | The x86-to-C lift on pcrecomp |
-| `ext/android-port-native-libs` | DXVK, Mesa Turnip, vkd3d-shader and OpenAL Soft, built from pinned sources |
+| `ext/android-port-native-libs` | DXVK, Mesa Turnip, vkd3d-shader and OpenAL Soft, built from pinned sources; the pinned PanVK driver |
 | `ext/android-port-launcher` | The launcher |
 | `ext/android-port-app` | Shared Java of the game activity |
 | `ext/android-port-build` | The native and APK builders, PE tables and device tools |
@@ -185,7 +192,7 @@ controls and launcher options come from the author's earlier ports. Those reposi
 
 Third-party components keep their own licenses, listed with their notices in `THIRD_PARTY_NOTICES.md`: pcrecomp,
 MojoShader, dlmalloc, AMD FidelityFX Super Resolution 1.0, DXVK, vkd3d-shader, OpenAL Soft, Oboe, libadrenotools,
-linkernsbypass, Mesa Turnip, fmt, Microsoft GSL, PFFFT and LLVM libc++.
+linkernsbypass, Mesa Turnip, Mesa PanVK, fmt, Microsoft GSL, PFFFT and LLVM libc++.
 
 Many thanks to phys-winner, the author of the [BioShock port](https://github.com/phys-winner/pc_decomp_bs1), for the
 references and the inspiration.

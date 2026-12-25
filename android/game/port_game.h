@@ -38,6 +38,9 @@
 #define PORT_HOST_STACK_SIZE (64u << 20)
 /* 1: Turnip renders in sysmem unless the player's turnip-flags.txt says "gmem". */
 #define PORT_TURNIP_SYSMEM 1
+/* On PanVK a signal wakes only the waits on its object (threads.c), as in the Batman: Arkham ports (same engine family).
+ * Not measured in this game yet; VOID_TARGETED_WAKES=0 in userdata/env.txt turns it off. */
+#define PORT_TARGETED_WAKES_PANVK 1
 
 /* ------------------------------------------------------------- tables */
 /* System DLLs the host answers itself besides its own list (pe.c): no file is looked for. */
