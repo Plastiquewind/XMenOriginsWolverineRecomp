@@ -1,0 +1,93 @@
+{
+  "comment": [
+    "Functions the game's modules import and nothing implements: calling one stops the game.",
+    "build_android.py fails on a missing function that has no reason here (ext/android-port-build/tools/check_imports.py).",
+    "A reason says why the game never makes the call, and how that is known; otherwise implement the function."
+  ],
+  "groups": [
+    {
+      "reason": "Direct3D 10 renderer: the game takes it only with AllowD3D10=True in WEngine.ini or -d3d10; it ships with False and the port has no Direct3D 10.",
+      "functions": [
+        "d3d10.dll!D3D10CreateDevice",
+        "d3d10.dll!D3D10DisassembleShader",
+        "d3d10.dll!D3D10PreprocessShader",
+        "d3d10.dll!D3D10ReflectShader",
+        "d3dx10_39.dll!D3DX10CompileFromMemory"
+      ]
+    },
+    {
+      "reason": "Editor tools for static meshes (GenerateLOD, GenerateUVs): no code in the executable calls them directly.",
+      "functions": [
+        "d3dx9_39.dll!D3DXCleanMesh",
+        "d3dx9_39.dll!D3DXCreateMesh",
+        "d3dx9_39.dll!D3DXSimplifyMesh",
+        "d3dx9_39.dll!D3DXUVAtlasPack",
+        "d3dx9_39.dll!D3DXWeldVertices"
+      ]
+    },
+    {
+      "reason": "Writes a .usf and a .bat file for debugging, only for a shader that failed to compile or when shader dumping is asked for.",
+      "functions": [
+        "d3dx9_39.dll!D3DXPreprocessShader"
+      ]
+    },
+    {
+      "reason": "Bink's Miles sound output (BinkOpenMiles): the game imports only BinkOpenDirectSound, and nothing it imports leads here.",
+      "functions": [
+        "mss32.dll!_AIL_allocate_sample_handle@4",
+        "mss32.dll!_AIL_digital_latency@4",
+        "mss32.dll!_AIL_init_sample@12",
+        "mss32.dll!_AIL_load_sample_buffer@16",
+        "mss32.dll!_AIL_mem_alloc_lock@4",
+        "mss32.dll!_AIL_mem_free_lock@4",
+        "mss32.dll!_AIL_minimum_sample_buffer_size@12",
+        "mss32.dll!_AIL_register_EOB_callback@8",
+        "mss32.dll!_AIL_release_sample_handle@4",
+        "mss32.dll!_AIL_resume_sample@4",
+        "mss32.dll!_AIL_sample_buffer_available@4",
+        "mss32.dll!_AIL_sample_buffer_info@24",
+        "mss32.dll!_AIL_sample_user_data@8",
+        "mss32.dll!_AIL_set_sample_buffer_count@8",
+        "mss32.dll!_AIL_set_sample_channel_levels@20",
+        "mss32.dll!_AIL_set_sample_playback_rate@8",
+        "mss32.dll!_AIL_set_sample_user_data@12",
+        "mss32.dll!_AIL_set_sample_volume_pan@12",
+        "mss32.dll!_AIL_stop_sample@4"
+      ]
+    },
+    {
+      "reason": "Bink's waveOut sound output (BinkOpenWaveOut): the game imports only BinkOpenDirectSound, and nothing it imports leads here.",
+      "functions": [
+        "winmm.dll!waveOutClose",
+        "winmm.dll!waveOutOpen",
+        "winmm.dll!waveOutPause",
+        "winmm.dll!waveOutPrepareHeader",
+        "winmm.dll!waveOutReset",
+        "winmm.dll!waveOutRestart",
+        "winmm.dll!waveOutSetVolume",
+        "winmm.dll!waveOutUnprepareHeader",
+        "winmm.dll!waveOutWrite"
+      ]
+    },
+    {
+      "reason": "Bink's own window drawing (BinkBufferOpen, BinkBufferBlit, BinkBufferClose, BinkIsSoftwareCursor): the game imports none of them.",
+      "functions": [
+        "gdi32.dll!CreateCompatibleBitmap",
+        "gdi32.dll!CreateDIBSection",
+        "gdi32.dll!GetDIBits",
+        "gdi32.dll!GetPixel",
+        "gdi32.dll!SetPixel",
+        "gdi32.dll!SetStretchBltMode",
+        "gdi32.dll!StretchBlt",
+        "user32.dll!ChangeDisplaySettingsA",
+        "user32.dll!GetClassLongA"
+      ]
+    },
+    {
+      "reason": "PhysXCore's commands to a PhysX accelerator card, after its driver was found through SetupDi; the host lists no such device.",
+      "functions": [
+        "kernel32.dll!DeviceIoControl"
+      ]
+    }
+  ]
+}

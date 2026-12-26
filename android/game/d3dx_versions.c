@@ -4,8 +4,8 @@
  * forwarder only calls the host's shim, which reads the guest arguments and pops them itself.
  *
  * Left out, so they trap with their name if ever called: D3DXCreateMesh, D3DXSimplifyMesh, D3DXWeldVertices,
- * D3DXCleanMesh, D3DXUVAtlasPack and D3DXPreprocessShader (the engine's mesh import, lightmap UVs and runtime
- * shader compiling, none of which a cooked build runs) and D3DX10CompileFromMemory (the Direct3D 10 renderer). */
+ * D3DXCleanMesh, D3DXUVAtlasPack, D3DXPreprocessShader and D3DX10CompileFromMemory. missing_imports.json says why
+ * the game does not call them. */
 #include "host.h"
 
 typedef struct { const char *dll, *name; const void_shim *target; } d3dx_forward;
