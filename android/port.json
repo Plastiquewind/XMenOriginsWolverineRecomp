@@ -7,7 +7,10 @@
     "storage": "XMenOriginsWolverine",
     "github": "Plastiquewind/XMenOriginsWolverineRecomp",
     "languages": [
-      "en"
+      "en",
+      "ru",
+      "de",
+      "pl"
     ],
     "allFilesAccess": true,
     "autoLaunch": false,
@@ -108,7 +111,10 @@
           "libgsl_alloc_hook.so"
         ],
         "description": {
-          "en": "DXVK on the Mesa Turnip driver shipped with the port: Vulkan 1.3 on Adreno 6xx/7xx even where the system driver is older."
+          "en": "DXVK on the Mesa Turnip driver shipped with the port: Vulkan 1.3 on Adreno 6xx/7xx even where the system driver is older.",
+          "ru": "DXVK на драйвере Mesa Turnip из порта: Vulkan 1.3 на Adreno 6xx/7xx, даже если системный драйвер старее.",
+          "de": "DXVK auf dem mitgelieferten Mesa-Turnip-Treiber: Vulkan 1.3 auf Adreno 6xx/7xx, auch wenn der Systemtreiber älter ist.",
+          "pl": "DXVK na dołączonym sterowniku Mesa Turnip: Vulkan 1.3 na Adreno 6xx/7xx, nawet gdy sterownik systemu jest starszy."
         }
       },
       {
@@ -122,7 +128,10 @@
           "libc++_shared.so"
         ],
         "description": {
-          "en": "DXVK on the GPU's system Vulkan driver. Needs Vulkan 1.3 and DXT (BC) textures in the driver."
+          "en": "DXVK on the GPU's system Vulkan driver. Needs Vulkan 1.3 and DXT (BC) textures in the driver.",
+          "ru": "DXVK на системном драйвере Vulkan. Нужны Vulkan 1.3 и поддержка текстур DXT (BC) в драйвере.",
+          "de": "DXVK auf dem Vulkan-Systemtreiber der GPU. Benötigt Vulkan 1.3 und DXT-(BC-)Texturen im Treiber.",
+          "pl": "DXVK na systemowym sterowniku Vulkan. Wymaga Vulkana 1.3 i tekstur DXT (BC) w sterowniku."
         }
       },
       {
@@ -143,7 +152,10 @@
           "libgsl_alloc_hook.so"
         ],
         "description": {
-          "en": "DXVK on the Mesa PanVK driver shipped with the port, for Mali GPUs. May run faster than OpenGL ES, or not start at all."
+          "en": "DXVK on the Mesa PanVK driver shipped with the port, for Mali GPUs. May run faster than OpenGL ES, or not start at all.",
+          "ru": "DXVK на драйвере Mesa PanVK из порта, для видеочипов Mali. Может работать быстрее OpenGL ES, а может и не запуститься.",
+          "de": "DXVK auf dem mitgelieferten Mesa-PanVK-Treiber, für Mali-GPUs. Läuft vielleicht schneller als OpenGL ES, startet vielleicht gar nicht.",
+          "pl": "DXVK na dołączonym sterowniku Mesa PanVK, dla układów Mali. Może działać szybciej niż OpenGL ES albo wcale się nie uruchomić."
         }
       },
       {
@@ -151,7 +163,10 @@
         "kind": "gles",
         "title": "OpenGL ES",
         "description": {
-          "en": "The port's Direct3D 9 on OpenGL ES 3.2: runs on every device."
+          "en": "The port's Direct3D 9 on OpenGL ES 3.2: runs on every device.",
+          "ru": "Direct3D 9 порта поверх OpenGL ES 3.2: работает на любом устройстве.",
+          "de": "Direct3D 9 des Ports über OpenGL ES 3.2: läuft auf jedem Gerät.",
+          "pl": "Direct3D 9 portu na OpenGL ES 3.2: działa na każdym urządzeniu."
         }
       }
     ]
@@ -162,7 +177,10 @@
         "id": "programs",
         "part": "game",
         "title": {
-          "en": "The game's Windows program and DLLs (Binaries): built into the port"
+          "en": "The game's Windows program and DLLs (Binaries): built into the port",
+          "ru": "Программа и DLL игры для Windows (Binaries): встроены в порт",
+          "de": "Windows-Programm und DLLs des Spiels (Binaries): im Port enthalten",
+          "pl": "Program i biblioteki DLL gry dla Windows (Binaries): wbudowane w port"
         },
         "globs": [
           "Binaries/*.exe",
@@ -174,7 +192,10 @@
         "id": "manuals",
         "part": "game",
         "title": {
-          "en": "Readme, licence and support pages (Docs)"
+          "en": "Readme, licence and support pages (Docs)",
+          "ru": "Файлы Readme, лицензия и страницы поддержки (Docs)",
+          "de": "Readme-, Lizenz- und Supportseiten (Docs)",
+          "pl": "Pliki Readme, licencja i strony pomocy (Docs)"
         },
         "globs": [
           "Docs/"
@@ -189,35 +210,33 @@
       "type": "choice",
       "default": "INT",
       "title": {
-        "en": "Game language"
+        "en": "Game language",
+        "ru": "Язык игры",
+        "de": "Spielsprache",
+        "pl": "Język gry"
       },
       "hint": {
-        "en": "The game's text and speech, from the next start. A language that is missing from your game files starts in English."
+        "en": "The game's text and speech, from the next start. A language that is missing from your game files starts in English.",
+        "ru": "Текст и озвучка игры, со следующего запуска. Если языка нет в ваших файлах игры, она запустится на английском.",
+        "de": "Text und Sprachausgabe des Spiels, ab dem nächsten Start. Fehlt eine Sprache in deinen Spieldateien, startet das Spiel auf Englisch.",
+        "pl": "Tekst i głosy gry, od następnego uruchomienia. Jeśli języka brakuje w twoich plikach gry, uruchomi się ona po angielsku."
       },
       "choices": [
         {
           "value": "INT",
-          "title": {
-            "en": "English"
-          }
+          "title": "English"
         },
         {
           "value": "FRA",
-          "title": {
-            "en": "Français"
-          }
+          "title": "Français"
         },
         {
           "value": "ITA",
-          "title": {
-            "en": "Italiano"
-          }
+          "title": "Italiano"
         },
         {
           "value": "ESN",
-          "title": {
-            "en": "Español"
-          }
+          "title": "Español"
         }
       ]
     },
@@ -227,40 +246,61 @@
       "type": "choice",
       "default": "game",
       "title": {
-        "en": "Graphics quality"
+        "en": "Graphics quality",
+        "ru": "Качество графики",
+        "de": "Grafikqualität",
+        "pl": "Jakość grafiki"
       },
       "hint": {
-        "en": "Low, Medium and High set everything at once; Custom shows each setting. Game default brings back the values the game came with. Applies from the next start."
+        "en": "Low, Medium and High set everything at once; Custom shows each setting. Game default brings back the values the game came with. Applies from the next start.",
+        "ru": "Низкое, среднее и высокое задают всё сразу, «Своё» показывает каждую настройку. «По умолчанию» возвращает исходные значения игры. Действует со следующего запуска.",
+        "de": "Niedrig, Mittel und Hoch stellen alles auf einmal ein; „Eigene“ zeigt jede Einstellung. „Standard des Spiels“ stellt die ursprünglichen Werte wieder her. Gilt ab dem nächsten Start.",
+        "pl": "Niska, Średnia i Wysoka ustawiają wszystko naraz; „Własna” pokazuje każde ustawienie. „Domyślna gry” przywraca pierwotne wartości gry. Działa od następnego uruchomienia."
       },
       "choices": [
         {
           "value": "game",
           "title": {
-            "en": "Game default"
+            "en": "Game default",
+            "ru": "По умолчанию",
+            "de": "Standard des Spiels",
+            "pl": "Domyślna gry"
           }
         },
         {
           "value": "low",
           "title": {
-            "en": "Low (fastest)"
+            "en": "Low (fastest)",
+            "ru": "Низкое (быстрее всего)",
+            "de": "Niedrig (am schnellsten)",
+            "pl": "Niska (najszybciej)"
           }
         },
         {
           "value": "medium",
           "title": {
-            "en": "Medium"
+            "en": "Medium",
+            "ru": "Среднее",
+            "de": "Mittel",
+            "pl": "Średnia"
           }
         },
         {
           "value": "high",
           "title": {
-            "en": "High"
+            "en": "High",
+            "ru": "Высокое",
+            "de": "Hoch",
+            "pl": "Wysoka"
           }
         },
         {
           "value": "custom",
           "title": {
-            "en": "Custom"
+            "en": "Custom",
+            "ru": "Своё",
+            "de": "Eigene",
+            "pl": "Własna"
           }
         }
       ]
@@ -274,34 +314,52 @@
         "graphics": "custom"
       },
       "title": {
-        "en": "Shadows"
+        "en": "Shadows",
+        "ru": "Тени",
+        "de": "Schatten",
+        "pl": "Cienie"
       },
       "hint": {
-        "en": "Shadows of characters and moving objects."
+        "en": "Shadows of characters and moving objects.",
+        "ru": "Тени персонажей и движущихся объектов.",
+        "de": "Schatten von Figuren und beweglichen Objekten.",
+        "pl": "Cienie postaci i ruchomych obiektów."
       },
       "choices": [
         {
           "value": "off",
           "title": {
-            "en": "Off"
+            "en": "Off",
+            "ru": "Выкл.",
+            "de": "Aus",
+            "pl": "Wył."
           }
         },
         {
           "value": "low",
           "title": {
-            "en": "Low"
+            "en": "Low",
+            "ru": "Низкие",
+            "de": "Niedrig",
+            "pl": "Niskie"
           }
         },
         {
           "value": "medium",
           "title": {
-            "en": "Medium"
+            "en": "Medium",
+            "ru": "Средние",
+            "de": "Mittel",
+            "pl": "Średnie"
           }
         },
         {
           "value": "high",
           "title": {
-            "en": "High"
+            "en": "High",
+            "ru": "Высокие",
+            "de": "Hoch",
+            "pl": "Wysokie"
           }
         }
       ]
@@ -315,28 +373,43 @@
         "graphics": "custom"
       },
       "title": {
-        "en": "Detail level"
+        "en": "Detail level",
+        "ru": "Детализация",
+        "de": "Detailstufe",
+        "pl": "Poziom szczegółów"
       },
       "hint": {
-        "en": "How many small objects and effects a scene has."
+        "en": "How many small objects and effects a scene has.",
+        "ru": "Сколько в сцене мелких объектов и эффектов.",
+        "de": "Wie viele kleine Objekte und Effekte eine Szene hat.",
+        "pl": "Ile drobnych obiektów i efektów ma scena."
       },
       "choices": [
         {
           "value": "0",
           "title": {
-            "en": "Low"
+            "en": "Low",
+            "ru": "Низкая",
+            "de": "Niedrig",
+            "pl": "Niski"
           }
         },
         {
           "value": "1",
           "title": {
-            "en": "Medium"
+            "en": "Medium",
+            "ru": "Средняя",
+            "de": "Mittel",
+            "pl": "Średni"
           }
         },
         {
           "value": "2",
           "title": {
-            "en": "High"
+            "en": "High",
+            "ru": "Высокая",
+            "de": "Hoch",
+            "pl": "Wysoki"
           }
         }
       ]
@@ -350,34 +423,52 @@
         "graphics": "custom"
       },
       "title": {
-        "en": "Texture filtering"
+        "en": "Texture filtering",
+        "ru": "Фильтрация текстур",
+        "de": "Texturfilterung",
+        "pl": "Filtrowanie tekstur"
       },
       "hint": {
-        "en": "Higher keeps floors and walls sharp at an angle."
+        "en": "Higher keeps floors and walls sharp at an angle.",
+        "ru": "Чем выше, тем чётче полы и стены под углом.",
+        "de": "Höhere Werte halten Böden und Wände im schrägen Blick scharf.",
+        "pl": "Wyższe wartości zachowują ostrość podłóg i ścian pod kątem."
       },
       "choices": [
         {
           "value": "2",
           "title": {
-            "en": "2x"
+            "en": "2x",
+            "ru": "2x",
+            "de": "2x",
+            "pl": "2x"
           }
         },
         {
           "value": "4",
           "title": {
-            "en": "4x"
+            "en": "4x",
+            "ru": "4x",
+            "de": "4x",
+            "pl": "4x"
           }
         },
         {
           "value": "8",
           "title": {
-            "en": "8x"
+            "en": "8x",
+            "ru": "8x",
+            "de": "8x",
+            "pl": "8x"
           }
         },
         {
           "value": "16",
           "title": {
-            "en": "16x"
+            "en": "16x",
+            "ru": "16x",
+            "de": "16x",
+            "pl": "16x"
           }
         }
       ]
@@ -391,28 +482,43 @@
         "graphics": "custom"
       },
       "title": {
-        "en": "Texture quality"
+        "en": "Texture quality",
+        "ru": "Качество текстур",
+        "de": "Texturqualität",
+        "pl": "Jakość tekstur"
       },
       "hint": {
-        "en": "Smaller textures for the world and characters: less memory, blurrier surfaces. Menus stay sharp."
+        "en": "Smaller textures for the world and characters: less memory, blurrier surfaces. Menus stay sharp.",
+        "ru": "Уменьшенные текстуры мира и персонажей: меньше памяти, поверхности размытее. Меню остаются чёткими.",
+        "de": "Kleinere Texturen für Welt und Figuren: weniger Speicher, unschärfere Oberflächen. Menüs bleiben scharf.",
+        "pl": "Mniejsze tekstury świata i postaci: mniej pamięci, mniej ostre powierzchnie. Menu pozostają ostre."
       },
       "choices": [
         {
           "value": "game",
           "title": {
-            "en": "Game default"
+            "en": "Game default",
+            "ru": "По умолчанию",
+            "de": "Standard des Spiels",
+            "pl": "Domyślna gry"
           }
         },
         {
           "value": "medium",
           "title": {
-            "en": "Medium"
+            "en": "Medium",
+            "ru": "Среднее",
+            "de": "Mittel",
+            "pl": "Średnia"
           }
         },
         {
           "value": "low",
           "title": {
-            "en": "Low"
+            "en": "Low",
+            "ru": "Низкое",
+            "de": "Niedrig",
+            "pl": "Niska"
           }
         }
       ]
@@ -426,10 +532,16 @@
         "graphics": "custom"
       },
       "title": {
-        "en": "Ambient occlusion"
+        "en": "Ambient occlusion",
+        "ru": "Фоновое затенение",
+        "de": "Umgebungsverdeckung",
+        "pl": "Okluzja otoczenia"
       },
       "hint": {
-        "en": "Soft shading in corners and between objects."
+        "en": "Soft shading in corners and between objects.",
+        "ru": "Мягкие тени в углах и между объектами.",
+        "de": "Weiche Schatten in Ecken und zwischen Objekten.",
+        "pl": "Miękkie cieniowanie w rogach i między obiektami."
       }
     },
     {
@@ -441,10 +553,16 @@
         "graphics": "custom"
       },
       "title": {
-        "en": "Bloom"
+        "en": "Bloom",
+        "ru": "Свечение",
+        "de": "Bloom",
+        "pl": "Poświata"
       },
       "hint": {
-        "en": "A glow around bright lights."
+        "en": "A glow around bright lights.",
+        "ru": "Ореол вокруг ярких источников света.",
+        "de": "Ein Leuchten um helle Lichter.",
+        "pl": "Poświata wokół jasnych świateł."
       }
     },
     {
@@ -456,7 +574,10 @@
         "graphics": "custom"
       },
       "title": {
-        "en": "Depth of field"
+        "en": "Depth of field",
+        "ru": "Глубина резкости",
+        "de": "Tiefenschärfe",
+        "pl": "Głębia ostrości"
       }
     },
     {
@@ -468,7 +589,10 @@
         "graphics": "custom"
       },
       "title": {
-        "en": "Motion blur"
+        "en": "Motion blur",
+        "ru": "Размытие движения",
+        "de": "Bewegungsunschärfe",
+        "pl": "Rozmycie ruchu"
       }
     },
     {
@@ -480,7 +604,10 @@
         "graphics": "custom"
       },
       "title": {
-        "en": "Lens flares"
+        "en": "Lens flares",
+        "ru": "Блики объектива",
+        "de": "Linsenreflexe",
+        "pl": "Flary obiektywu"
       }
     },
     {
@@ -492,10 +619,16 @@
         "graphics": "custom"
       },
       "title": {
-        "en": "Distortion"
+        "en": "Distortion",
+        "ru": "Искажения",
+        "de": "Verzerrungen",
+        "pl": "Zniekształcenia"
       },
       "hint": {
-        "en": "Heat haze, and the view through glass and smoke."
+        "en": "Heat haze, and the view through glass and smoke.",
+        "ru": "Марево и вид сквозь стекло и дым.",
+        "de": "Hitzeflimmern und der Blick durch Glas und Rauch.",
+        "pl": "Drżenie gorącego powietrza oraz widok przez szkło i dym."
       }
     },
     {
@@ -504,10 +637,16 @@
       "type": "choice",
       "default": "60",
       "title": {
-        "en": "Frame rate limit"
+        "en": "Frame rate limit",
+        "ru": "Ограничение частоты кадров",
+        "de": "Bildratenbegrenzung",
+        "pl": "Limit klatek na sekundę"
       },
       "hint": {
-        "en": "A lower limit gives steadier frame pacing, less heat and longer battery life. Never above the screen's refresh rate."
+        "en": "A lower limit gives steadier frame pacing, less heat and longer battery life. Never above the screen's refresh rate.",
+        "ru": "Меньший предел даёт более ровную смену кадров, меньше нагрева и дольше работу от батареи. Не выше частоты обновления экрана.",
+        "de": "Eine niedrigere Grenze ergibt gleichmäßigere Bildabstände, weniger Wärme und längere Akkulaufzeit. Nie über der Bildwiederholrate des Bildschirms.",
+        "pl": "Niższy limit daje równiejsze tempo klatek, mniej ciepła i dłuższą pracę na baterii. Nigdy powyżej częstotliwości odświeżania ekranu."
       },
       "choices": [
         {
@@ -529,7 +668,10 @@
         {
           "value": "display",
           "title": {
-            "en": "The screen's highest refresh rate"
+            "en": "The screen's highest refresh rate",
+            "ru": "Наибольшая частота экрана",
+            "de": "Höchste Bildwiederholrate des Bildschirms",
+            "pl": "Najwyższa częstotliwość ekranu"
           }
         }
       ]
@@ -540,34 +682,52 @@
       "type": "choice",
       "default": "0",
       "title": {
-        "en": "FPS counter"
+        "en": "FPS counter",
+        "ru": "Счётчик FPS",
+        "de": "FPS-Anzeige",
+        "pl": "Licznik FPS"
       },
       "hint": {
-        "en": "In the top left corner of the game, with every renderer."
+        "en": "In the top left corner of the game, with every renderer.",
+        "ru": "В левом верхнем углу игры, в любом режиме рендера.",
+        "de": "Oben links im Spiel, mit jedem Renderer.",
+        "pl": "W lewym górnym rogu gry, w każdym trybie renderowania."
       },
       "choices": [
         {
           "value": "0",
           "title": {
-            "en": "Off"
+            "en": "Off",
+            "ru": "Выкл.",
+            "de": "Aus",
+            "pl": "Wył."
           }
         },
         {
           "value": "3",
           "title": {
-            "en": "Frame rate only"
+            "en": "Frame rate only",
+            "ru": "Только частота кадров",
+            "de": "Nur Bildrate",
+            "pl": "Tylko liczba klatek"
           }
         },
         {
           "value": "1",
           "title": {
-            "en": "Frame rate and frame times"
+            "en": "Frame rate and frame times",
+            "ru": "Частота и время кадров",
+            "de": "Bildrate und Bildzeiten",
+            "pl": "Liczba i czasy klatek"
           }
         },
         {
           "value": "2",
           "title": {
-            "en": "Frame rate, frame times and the system: CPU and its clocks, the game's load, GPU and driver, memory, thermal state, battery, screen"
+            "en": "Frame rate, frame times and the system: CPU and its clocks, the game's load, GPU and driver, memory, thermal state, battery, screen",
+            "ru": "Частота и время кадров, а также система: процессор и его частоты, нагрузка игры, видеоускоритель и драйвер, память, тепловое состояние, батарея, экран",
+            "de": "Bildrate, Bildzeiten und das System: CPU und Takte, Last des Spiels, GPU und Treiber, Speicher, thermischer Zustand, Akku, Bildschirm",
+            "pl": "Liczba i czasy klatek oraz system: procesor i jego taktowanie, obciążenie gry, GPU i sterownik, pamięć, stan termiczny, bateria, ekran"
           }
         }
       ]
@@ -578,28 +738,43 @@
       "type": "choice",
       "default": "auto",
       "title": {
-        "en": "On-screen controls"
+        "en": "On-screen controls",
+        "ru": "Экранное управление",
+        "de": "Bildschirmsteuerung",
+        "pl": "Sterowanie ekranowe"
       },
       "hint": {
-        "en": "When to show the on-screen gamepad. Auto hides it while a physical gamepad is connected; touching the screen brings it back. A quick tap outside its buttons clicks in the menus."
+        "en": "When to show the on-screen gamepad. Auto hides it while a physical gamepad is connected; touching the screen brings it back. A quick tap outside its buttons clicks in the menus.",
+        "ru": "Когда показывать экранный геймпад. «Авто» скрывает его, пока подключён физический геймпад; касание экрана возвращает его. Короткое касание вне его кнопок нажимает в меню.",
+        "de": "Wann das Bildschirm-Gamepad angezeigt wird. „Automatisch“ blendet es aus, solange ein echtes Gamepad verbunden ist; eine Berührung des Bildschirms holt es zurück. Kurzes Tippen neben seine Tasten klickt in den Menüs.",
+        "pl": "Kiedy pokazywać ekranowy gamepad. „Automatycznie” ukrywa go, gdy podłączony jest fizyczny gamepad; dotknięcie ekranu przywraca go. Krótkie dotknięcie poza jego przyciskami klika w menu."
       },
       "choices": [
         {
           "value": "auto",
           "title": {
-            "en": "Auto (hide when a gamepad is connected)"
+            "en": "Auto (hide when a gamepad is connected)",
+            "ru": "Авто (скрывать при подключённом геймпаде)",
+            "de": "Automatisch (bei verbundenem Gamepad ausblenden)",
+            "pl": "Automatycznie (ukryj, gdy podłączony jest gamepad)"
           }
         },
         {
           "value": "visible",
           "title": {
-            "en": "Always visible"
+            "en": "Always visible",
+            "ru": "Всегда показывать",
+            "de": "Immer sichtbar",
+            "pl": "Zawsze widoczne"
           }
         },
         {
           "value": "hidden",
           "title": {
-            "en": "Always hidden"
+            "en": "Always hidden",
+            "ru": "Всегда скрывать",
+            "de": "Immer ausgeblendet",
+            "pl": "Zawsze ukryte"
           }
         }
       ]
@@ -614,10 +789,16 @@
       "step": 5,
       "unit": "%",
       "title": {
-        "en": "On-screen controls opacity"
+        "en": "On-screen controls opacity",
+        "ru": "Прозрачность экранного управления",
+        "de": "Deckkraft der Bildschirmsteuerung",
+        "pl": "Krycie sterowania ekranowego"
       },
       "hint": {
-        "en": "Opacity of the on-screen controls; 100% is fully visible."
+        "en": "Opacity of the on-screen controls; 100% is fully visible.",
+        "ru": "Непрозрачность экранного управления; 100% — полностью видно.",
+        "de": "Deckkraft der Bildschirmsteuerung; 100 % ist voll sichtbar.",
+        "pl": "Krycie sterowania ekranowego; 100% to pełna widoczność."
       }
     },
     {
@@ -626,22 +807,34 @@
       "type": "choice",
       "default": "stick",
       "title": {
-        "en": "On-screen camera control"
+        "en": "On-screen camera control",
+        "ru": "Управление камерой на экране",
+        "de": "Kamerasteuerung auf dem Bildschirm",
+        "pl": "Sterowanie kamerą na ekranie"
       },
       "hint": {
-        "en": "How a finger on the right side of the screen turns the camera: a virtual right stick where it lands, or swipes that turn the view as far as the finger moves."
+        "en": "How a finger on the right side of the screen turns the camera: a virtual right stick where it lands, or swipes that turn the view as far as the finger moves.",
+        "ru": "Как палец в правой части экрана поворачивает камеру: виртуальный правый стик там, где он коснулся, или свайпы, которые поворачивают вид настолько, насколько сдвинулся палец.",
+        "de": "Wie ein Finger auf der rechten Bildschirmseite die Kamera dreht: ein virtueller rechter Stick, wo er aufsetzt, oder Wischen, das die Ansicht so weit dreht, wie sich der Finger bewegt.",
+        "pl": "Jak palec po prawej stronie ekranu obraca kamerę: wirtualna prawa gałka tam, gdzie dotknie, lub przesunięcia, które obracają widok o tyle, o ile przesunie się palec."
       },
       "choices": [
         {
           "value": "stick",
           "title": {
-            "en": "Virtual right stick"
+            "en": "Virtual right stick",
+            "ru": "Виртуальный правый стик",
+            "de": "Virtueller rechter Stick",
+            "pl": "Wirtualna prawa gałka"
           }
         },
         {
           "value": "swipe",
           "title": {
-            "en": "Swipes"
+            "en": "Swipes",
+            "ru": "Свайпы",
+            "de": "Wischen",
+            "pl": "Przesunięcia"
           }
         }
       ]
@@ -652,10 +845,16 @@
       "type": "bool",
       "default": "1",
       "title": {
-        "en": "Rumble through the device"
+        "en": "Rumble through the device",
+        "ru": "Вибрация самого устройства",
+        "de": "Vibration über das Gerät",
+        "pl": "Wibracje urządzenia"
       },
       "hint": {
-        "en": "When the controller in use has no rumble motor (the built-in controls of many handhelds), the device itself vibrates instead."
+        "en": "When the controller in use has no rumble motor (the built-in controls of many handhelds), the device itself vibrates instead.",
+        "ru": "Если у используемого геймпада нет вибромотора (встроенное управление многих консолей), вибрирует само устройство.",
+        "de": "Hat der verwendete Controller keinen Vibrationsmotor (die eingebaute Steuerung vieler Handhelds), vibriert stattdessen das Gerät selbst.",
+        "pl": "Gdy używany kontroler nie ma silnika wibracji (wbudowane sterowanie wielu konsol przenośnych), zamiast niego wibruje samo urządzenie."
       }
     },
     {
@@ -664,17 +863,31 @@
       "type": "bool",
       "default": "0",
       "title": {
-        "en": "Crash monitor"
+        "en": "Crash monitor",
+        "ru": "Монитор вылетов",
+        "de": "Absturzmonitor",
+        "pl": "Monitor awarii"
       },
       "hint": {
-        "en": "After a crash, shows its reason and offers the report. Keeps a second Android process (about 30 MB of memory) for the whole game; turn it on to report a crash."
+        "en": "After a crash, shows its reason and offers the report. Keeps a second Android process (about 30 MB of memory) for the whole game; turn it on to report a crash.",
+        "ru": "После вылета показывает его причину и предлагает отчёт. Всю игру держит второй процесс Android (около 30 МБ памяти); включайте, чтобы сообщить о вылете.",
+        "de": "Zeigt nach einem Absturz den Grund und bietet den Bericht an. Hält während des ganzen Spiels einen zweiten Android-Prozess (etwa 30 MB Speicher); zum Melden eines Absturzes einschalten.",
+        "pl": "Po awarii pokazuje jej przyczynę i proponuje raport. Przez całą grę utrzymuje drugi proces Androida (około 30 MB pamięci); włącz, aby zgłosić awarię."
       }
     }
   ],
   "hints": {
-    "gameFiles": "Select the PC game's installation folder: the one containing the WGame data folder. The executable and DLLs are not needed.",
+    "gameFiles": {
+      "en": "Select the PC game's installation folder: the one containing the WGame data folder. The executable and DLLs are not needed.",
+      "ru": "Выберите папку установленной игры для ПК, в которой лежит папка с данными WGame. Исполняемый файл и DLL не нужны.",
+      "de": "Wähle den Installationsordner des PC-Spiels, der den Datenordner WGame enthält. Programmdatei und DLLs werden nicht benötigt.",
+      "pl": "Wybierz folder instalacji gry na PC, ten z folderem danych WGame. Plik wykonywalny i biblioteki DLL nie są potrzebne."
+    },
     "options": {
-      "en": "Resolution, brightness and Low Detail Mode are in the game's own menu."
+      "en": "Resolution, brightness and Low Detail Mode are in the game's own menu.",
+      "ru": "Разрешение, яркость и режим низкой детализации (Low Detail Mode) настраиваются в меню самой игры.",
+      "de": "Auflösung, Helligkeit und der Modus mit wenig Details (Low Detail Mode) sind im Menü des Spiels.",
+      "pl": "Rozdzielczość, jasność i tryb niskich szczegółów (Low Detail Mode) są w menu samej gry."
     }
   }
 }

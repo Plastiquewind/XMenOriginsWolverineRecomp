@@ -55,6 +55,22 @@ public final class GameWatchActivity extends Activity {
     private File userdata() { return new File(getExternalFilesDir(null), "userdata"); }
     private File session() { return new File(getFilesDir(), "crash-session.txt"); }
 
+    private String language;
+
+    /** The launcher's language (its choice, else the system's). */
+    private String say(String english, String russian, String german, String polish) {
+        if (language == null) {
+            language = choices(this).getProperty("language", "");
+            if (language.isEmpty()) language = java.util.Locale.getDefault().getLanguage();
+        }
+        switch (language) {
+            case "ru": case "uk": case "be": return russian;
+            case "de": return german;
+            case "pl": return polish;
+            default: return english;
+        }
+    }
+
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         if (state != null) {
@@ -134,9 +150,11 @@ public final class GameWatchActivity extends Activity {
             if (info != null && playerEnded(info) && hostReason.isEmpty() && exitCode == 0) return false;
             if (!stopped && hostReason.isEmpty() && info == null) return false;
             String reason = !hostReason.isEmpty() ? hostReason
-                : exitCode != 0 ? "Game exited with code " + exitCode
-                : info != null ? CrashReport.exitReason(info.getReason(), info.getStatus(), info.getDescription(), false)
-                : "The game process stopped unexpectedly";
+                : exitCode != 0 ? say("Game exited with code ", "Игра завершилась с кодом ", "Das Spiel endete mit Code ", "Gra zakończyła się z kodem ") + exitCode
+                : info != null ? CrashReport.exitReason(info.getReason(), info.getStatus(), info.getDescription(),
+                    say("en", "ru", "en", "en").equals("ru"))
+                : say("The game process stopped unexpectedly", "Процесс игры неожиданно завершился",
+                      "Der Spielprozess wurde unerwartet beendet", "Proces gry nieoczekiwanie się zakończył");
             String summary = reason + (info != null ? "\nAndroid exit reason: " + info.getReason() + ", status: " + info.getStatus() : "");
             StringBuilder text = new StringBuilder("Wolverine crash report\nTime: ")
                 .append(java.time.Instant.now()).append("\nVersion: ")
@@ -185,7 +203,7 @@ public final class GameWatchActivity extends Activity {
             CrashReport.write(saved, report);
             retireSession();
             shown = true;
-            show(summary + "\n\n" + "Report saved: "
+            show(summary + "\n\n" + say("Report saved: ", "Отчёт сохранён: ", "Bericht gespeichert: ", "Raport zapisany: ")
                 + saved.getAbsolutePath(), report);
             return true;
         } catch (Exception error) {
@@ -199,14 +217,14 @@ public final class GameWatchActivity extends Activity {
 
     private void show(String message, String clip) {
         AlertDialog dialog = new AlertDialog.Builder(this)
-            .setTitle("The game crashed")
+            .setTitle(say("The game crashed", "Игра завершилась с ошибкой", "Das Spiel ist abgestürzt", "Gra uległa awarii"))
             .setMessage(message)
-            .setPositiveButton("Copy to clipboard", null)
-            .setNegativeButton("Back to the launcher", (d, which) -> close())
+            .setPositiveButton(say("Copy to clipboard", "Скопировать в буфер обмена", "In die Zwischenablage kopieren", "Kopiuj do schowka"), null)
+            .setNegativeButton(say("Back to the launcher", "В лаунчер", "Zurück zum Launcher", "Wróć do launchera"), (d, which) -> close())
             .setCancelable(false).create();
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Wolverine crash report", clip));
-            Toast.makeText(this, "Report copied", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, say("Report copied", "Отчёт скопирован", "Bericht kopiert", "Raport skopiowany"), Toast.LENGTH_SHORT).show();
         }));
         dialog.show();
     }
