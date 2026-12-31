@@ -45,8 +45,9 @@ devices, if any: such a pull request must not change anything on Adreno, must in
 device (device, GPU, driver version, before and after), and may break again in a later release without notice.
 
 Tested on a Retroid Pocket 5 (Snapdragon 865, Adreno 650, active cooling) with DXVK on Turnip. The menus, movies,
-gameplay, saves, a physical controller with rumble, and the on-screen pad work. The game offers only 16:9
-resolutions, up to 1920x1080 on that device, and greys out the others itself.
+gameplay, saves, a physical controller with rumble, and the on-screen pad work. The game's options
+menu offers 16:9 resolutions and, on a screen of another shape, up to three that fill it (such as 1280x960 on a 4:3
+screen); it greys out what does not suit the screen.
 
 The experimental PanVK renderer was tested on one Mali device, a Samsung Galaxy S21 (Exynos 2100, Mali-G78): the title
 and the start of the first level, at 800x480.
